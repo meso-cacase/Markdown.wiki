@@ -12,6 +12,7 @@
 インラインのコードは、バッククォート (`` ` ``) で囲みます。
 
 ### ブロックレベル ###
+
 ```html
 <script type="text/javascript" src="jquery.min.js"></script>
 <script type="text/javascript">
@@ -21,13 +22,16 @@ $(function() {
 });
 </script>
 ```
+
 パラメータの解説
 ----------------
 リストの間に空行を挟むと、それぞれのリストに `<p>` タグが挿入され、行間が
 広くなります。
+
 ```python
     def MyFunction(param, ...)
 ```
+
 +   **`param1`** :  
     _パラメータ1_ の説明
 
