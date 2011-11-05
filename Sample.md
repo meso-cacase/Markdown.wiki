@@ -21,16 +21,13 @@ $(function() {
 });
 </script>
 ```
-
 パラメータの解説
 ----------------
 リストの間に空行を挟むと、それぞれのリストに `<p>` タグが挿入され、行間が
 広くなります。
-
 ```python
-def MyFunction(param, ...)
+    def MyFunction(param, ...)
 ```
-
 +   **`param1`** :  
     _パラメータ1_ の説明
 
@@ -41,12 +38,12 @@ def MyFunction(param, ...)
 --------
 ### リンク、ネストしたリスト
 1. [リンク1](http://example.com/ "リンクのタイトル")
-    * ![画像1](http://www.google.com/images/logo_sm.gif "画像のタイトル")
+    * ![画像1](http://github.com/unicorn.png "画像のタイトル")
 2. [リンク2][link]
-    - [![画像2][image]](http://twitter.com)
+    - [![画像2][image]](https://github.com/)
 
   [link]: http://example.com/ "インデックス型のリンク"
-  [image]: http://a0.twimg.com/help/1307051221_4211 "インデックス型の画像"
+  [image]: http://github.com/github.png "インデックス型の画像"
 
 ### 引用、ネストした引用
 > これは引用です。
