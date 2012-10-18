@@ -8,6 +8,9 @@ difff
 + diffコマンドが実行可能
 + /tmp/ などにFIFOを作成できる
 
+```bash
+% QUERY_STRING="sequenceA=hogehoge&sequenceB=hagehage"; export QUERY_STRING
+```
 
 使い方
 ------
