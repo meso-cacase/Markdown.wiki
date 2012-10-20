@@ -6,6 +6,7 @@ Webベースのテキスト比較ツールです。2つのテキストの差分�
 + http://altair.dbcls.jp/difff/  
   テキスト比較ツール difff《ﾃﾞｭﾌﾌ》  
   本レポジトリにあるCGIが実際に稼働しています
+
 + http://gigazine.net/news/20120416-difff/  
   GIGAZINEで difff《ﾃﾞｭﾌﾌ》が紹介されました：  
   日本語対応で簡単に差分が確認できるテキスト比較ツール「difff(デュフフ)」
