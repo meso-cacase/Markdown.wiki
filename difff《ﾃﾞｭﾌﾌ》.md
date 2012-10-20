@@ -1,10 +1,14 @@
 difff《ﾃﾞｭﾌﾌ》
 ======================
 
-日本語対応で簡単に差分が確認できるWebベースのテキスト比較ツールです。
+Webベースのテキスト比較ツールです。2つのテキストの差分をハイライト表示します。
 
 + http://altair.dbcls.jp/difff/  
-  テキスト比較ツール difff《ﾃﾞｭﾌﾌ》
+  テキスト比較ツール difff《ﾃﾞｭﾌﾌ》  
+  本レポジトリにあるCGIが実際に稼働しています
++ http://gigazine.net/news/20120416-difff/  
+  GIGAZINEで difff《ﾃﾞｭﾌﾌ》が紹介されました：  
+  日本語対応で簡単に差分が確認できるテキスト比較ツール「difff(デュフフ)」
 
 
 動作環境
@@ -18,37 +22,39 @@ difff《ﾃﾞｭﾌﾌ》
 使い方
 ------
 
-```bash
-% QUERY_STRING="sequenceA=hogehoge&sequenceB=hagehage"; export QUERY_STRING
-```
-
-
-使用例：Mac OS Xでの利用
-------
+difff.cgi の下記の部分を、環境にあわせて書き換えてください。
 
 ```perl
 #!/usr/local/bin/perl
 ```
 
-→ Perlのパスを調べて記載
+↑ Perlのパスを調べて記載してください。
 
 ```perl
-my $diff_cmd = '/usr/bin/diff' ;  # diffコマンドのパス
+my $diffcmd = '/usr/bin/diff' ;  # diffコマンドのパスを指定する
 ```
 
-→ diffコマンドのパスを調べて記載
+↑ diffコマンドのパスを調べて記載してください。
 
+```perl
+my $fifodir = '/tmp' ;  # FIFOを作成するディレクトリを指定する
+```
 
+↑ FIFOを作成可能な、書き込み権限のあるディレクトリを指定してください。
 
+コマンドラインで下記を実行すると動作確認ができます。
 
-関連情報
---------
+```bash
+% QUERY_STRING="sequenceA=hogehoge&sequenceB=hagehage"; export QUERY_STRING
+% ./difff.cgi
+```
 
-+ http://altair.dbcls.jp/difff/  
-  テキスト比較ツール difff《ﾃﾞｭﾌﾌ》
-+ http://gigazine.net/news/20120416-difff/  
-  GIGAZINEで difff《ﾃﾞｭﾌﾌ》が紹介されました：  
-  日本語対応で簡単に差分が確認できるテキスト比較ツール「difff(デュフフ)」
+出力の1行目が `Content-type: text/html; charset=EUC-JP`
+となっており、2行目が空白行、3行目以降にHTMLが出力されれば成功です。
+
+3行目以降のHTMLをファイルに書き出し、ウェブブラウザで開いて内容を確認してください。
+
+エラーが出る場合は、エラーメッセージを参照し対処してください。
 
 
 ライセンス
@@ -56,3 +62,5 @@ my $diff_cmd = '/usr/bin/diff' ;  # diffコマンドのパス
 
 Copyright &copy; 2004-2012 Yuki Naito
  ([@meso_cacase](http://twitter.com/meso_cacase))  
+This software is distributed under modified BSD license
+ (http://www.opensource.org/licenses/bsd-license.php)
