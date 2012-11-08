@@ -3,7 +3,7 @@ parallel.pl
 
 ファイルまたは標準入力からコマンドリストを読み込み並列実行するperlスクリプト。  
 並列実行するコマンドの最大数をコマンド引数から指定できます。
- (from [gist:1153778](https://gist.github.com/1153778))
+ (from [gist:4037338](https://gist.github.com/4037338))
  
 使い方
 -----
