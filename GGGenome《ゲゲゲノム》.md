@@ -33,32 +33,49 @@ GGGenome《ゲゲゲノム》
 REST API仕様
 ------
 
-```
-http://GGGenome.dbcls.jp/DATABASE/K/SEQUENCE[.FORMAT]
-```
+下記のように検索クエリとURIとが対応しています。
 
-+ _DATABASE_ (オプション):  
-    'hg19' - ヒトゲノム GRCh37/hg19 (Feb, 2009)  
-    'mm10' - マウスゲノム GRCm38/mm10 (Dec, 2011)  
-    'rn5'  - ラットゲノム RGSC 5.0/rn5 (Mar, 2012)  
-    'dm3'  - キイロショウジョウバエゲノム BDGP Rel. 5/dm3 (Apr, 2006)  
-    'ce10' - 線虫ゲノム WS220/ce10 (Oct, 2010)  
-    'refseq' - RefSeq complete RNA release 57 (Jan, 2013)  
-    'ddbj' - DDBJ release 89.0 (Jun, 2012)  
-    デフォルト: hg19
+**URI:** http://GGGenome.dbcls.jp/<font 
+  color=red>db</font>/<font 
+  color=blue>k</font>/<font 
+  color=green>sequence</font>[.<font 
+  color=magenta>format</font>]
 
-+ _K_ (オプション):  
-    許容するミスマッチ/ギャップの数  
-    デフォルト: 0
++ <font color=red>*db*</font> : 塩基配列データベース  
+  'hg19' - ヒトゲノム [GRCh37/hg19 (Feb, 2009)]
+           (http://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/)
+           (省略時のデフォルト)  
+  'mm10' - マウスゲノム [GRCm38/mm10 (Dec, 2011)]
+           (http://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/)  
+  'rn5'  - ラットゲノム [RGSC 5.0/rn5 (Mar, 2012)]  
+           (http://hgdownload.soe.ucsc.edu/goldenPath/rn5/bigZips/)  
+  'dm3'  - キイロショウジョウバエゲノム [BDGP Rel. 5/dm3 (Apr, 2006)]  
+           (http://hgdownload.soe.ucsc.edu/goldenPath/dm3/bigZips/)  
+  'ce10' - 線虫ゲノム [WS220/ce10 (Oct, 2010)]  
+           (http://hgdownload.soe.ucsc.edu/goldenPath/ce10/bigZips/)  
+  'refseq' - [RefSeq complete RNA release 57 (Jan, 2013)]  
+           (ftp://ftp.ncbi.nlm.nih.gov/refseq/release/complete/)  
+  'ddbj' - GenBank/EMBL/DDBJ国際塩基配列データベース
+           [DDBJ release 89.0 (Jun, 2012)]  
+           (ftp://ftp.ddbj.nig.ac.jp/ddbj_database/ddbj/)  
 
-+ _SEQUENCE_ (必須):  
-    塩基配列
++ <font color=blue>*k*</font> : 許容するミスマッチ/ギャップの数  
+  省略時のデフォルト: 0
 
-+ _FORMAT_ (オプション):  
-    'html' - HTML系s気  
-    'txt' - タブ区切りテキスト  
-    'json' - JSON形式  
-    デフォルト: html
++ <font color=green>*sequence*</font> : 塩基配列 (省略不可)
+
++ <font color=magenta>*format*</font> : 検索結果のフォーマット  
+  'html' - HTML形式 (省略時のデフォルト)  
+  'txt' - タブ区切りテキスト  
+  'json' - JSON形式  
+
+
+関連プロジェクト
+--------
+
++ 統合遺伝子検索GGRNA (http://GGRNA.dbcls.jp/)  
+  遺伝子をGoogleのように検索できるウェブサーバ
+  → [紹介記事](http://first.lifesciencedb.jp/from_dbcls/e0001)
 
 
 ライセンス
