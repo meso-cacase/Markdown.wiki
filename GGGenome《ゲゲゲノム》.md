@@ -1,22 +1,12 @@
+....:....|....:....|....:....|....:....|....:....|....:....|....:....|....:....|
+
 GGGenome《ゲゲゲノム》
 ======================
 
-塩基配列を高速に検索するサービスです。
+塩基配列を高速に検索するサービスです。数塩基のミスマッチや挿入欠失を許容した検索も可能です。
 
 + http://GGGenome.dbcls.jp/  
   本レポジトリにあるCGIが実際に稼働しています。
-
-著者が管理している
-[difff《ﾃﾞｭﾌﾌ》のウェブサイト](http://altair.dbcls.jp/difff/)
-はどなたでも無償で利用でき、入力テキストも一切サーバに残りませんが、
-部外秘の文書をどうしても社内のサーバで ﾃﾞｭﾌﾌ したいというような要望が
-多かったため、ソースを公開することにしました。どうぞご利用ください。
-
-difff《ﾃﾞｭﾌﾌ》は差分検出にUNIXのdiffコマンドを利用しています。
-diffコマンドは2つのファイルの差分を行単位で検出するプログラムです。
-しかし、比較する文書をいったんファイルに書き出すのは秘匿性の点から
-好ましくないので、difff《ﾃﾞｭﾌﾌ》ではファイルを書き出すのではなく
-FIFO（名前付きパイプ）を作成してdiffコマンドに文書を渡しています。
 
 
 サンプル画像
@@ -24,38 +14,44 @@ FIFO（名前付きパイプ）を作成してdiffコマンドに文書を渡し
 
 ![スクリーンショット]
 (http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/02/GGGenome_screen.png
-"GGGenome《ﾃﾞｭﾌﾌ》スクリーンショット")
+"GGGenome《ゲゲゲノム》スクリーンショット")
 
 
-動作環境
+REST API仕様
 ------
 
-+ PerlのCGIが動作すること
-+ UNIXのdiffコマンドが実行可能であること
-+ FIFOを作成可能な、apacheからの書き込み権限のあるディレクトリがあること  
-  ※ diffコマンドで文書を比較する際にFIFO（名前付きパイプ）を作成します。
-
-
-インストール
-------
-
-動かない場合、コマンドラインから下記を実行すると動作確認ができます。
-
-```bash
-% export QUERY_STRING="sequenceA=hogehoge&sequenceB=hagehage";
-% ./index.cgi
+```
+http://GGGenome.dbcls.jp/DATABASE/K/SEQUENCE[.FORMAT]
 ```
 
-出力の1行目が `Content-type: text/html; charset=EUC-JP`
-となっており、2行目が空白行、3行目以降にHTMLが出力されれば成功です。
-3行目以降のHTMLをファイルに書き出し、ブラウザで開いて内容を確認してください。
++ _DATABASE_ (オプション):  
+    'hg19' - ヒトゲノム GRCh37/hg19 (Feb, 2009)  
+    'mm10' - マウスゲノム GRCm38/mm10 (Dec, 2011)  
+    'rn5'  - ラットゲノム RGSC 5.0/rn5 (Mar, 2012)  
+    'dm3'  - キイロショウジョウバエゲノム BDGP Rel. 5/dm3 (Apr, 2006)  
+    'ce10' - 線虫ゲノム WS220/ce10 (Oct, 2010)  
+    'refseq' - RefSeq complete RNA, release 57 (Jan, 2013)  
+    'ddbj' - DDBJ release 89.0 (Jun, 2012)  
+    デフォルト: hg19
 
-エラーが出る場合は、エラーメッセージを参照し対処してください。
++ _K_ (オプション):  
+    Maximun number of mismatches and gaps.  
+    デフォルト: 0
+
++ _SEQUENCE_ (必須):  
+    塩基配列
+
++ _FORMAT_ (オプション):  
+    'html' - HTML  
+    'txt' - Tab delimited text  
+    'json' - JSON object  
+    デフォルト: html
+
 
 ライセンス
 --------
 
-Copyright &copy; 2004-2012 Yuki Naito
+Copyright &copy; 2012-2013 Yuki Naito
  ([@meso_cacase](http://twitter.com/meso_cacase))  
-This software is distributed under modified BSD license
- (http://www.opensource.org/licenses/bsd-license.php)
+This software is distributed under [modified BSD license]
+ (http://www.opensource.org/licenses/bsd-license.php).
