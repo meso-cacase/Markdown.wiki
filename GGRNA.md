@@ -16,7 +16,8 @@
 得られたデータを処理してユーザに検索結果を返します。  
 
 サーチャはプリファードインフラストラクチャー
-([PFI](http://preferred.jp/)) のSedueを使用しています。  
+([PFI](http://preferred.jp/)) の
+[Sedue](http://preferred.jp/product/sedue/) を使用しています。  
 Sedueは、接尾辞配列のインデックスをSSDに保持することによって、塩基配列や  
 アミノ酸配列を含む検索語を、見落としなく、きわめて高速に検索します。
 
@@ -27,6 +28,16 @@ Sedueは、接尾辞配列のインデックスをSSDに保持することによ
 ![スクリーンショット]
 (http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/07/GGRNA.v2.jpg
 "GGRNAスクリーンショット")
+
+トップページ (左図) の検索窓に、[```Argonaute "PAZ domain"```]
+(http://GGRNA.dbcls.jp/hs/Argonaute+%22PAZ+domain%22)
+と入力して  
+ヒトの遺伝子を検索した例 (右図)。キーワードが緑色にハイライトされている。  
+また、マイクロアレイのプローブID [```1552311_a_at```]
+(http://GGRNA.dbcls.jp/1552311_a_at)
+を検索した例 (下図)。  
+AffymetrixのプローブIDは、対応する25 merのプローブ配列×11本に変換され、  
+塩基配列による検索が行われる。
 
 
 文献
