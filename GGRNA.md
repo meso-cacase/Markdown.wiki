@@ -1,101 +1,74 @@
-統合遺伝子検索GGRNA
+統合遺伝子検索GGRNA.v2
 ======================
 
-遺伝子をGoogleのように検索できるウェブサービスです。  
+遺伝子をGoogleのように検索できるウェブサービスです。
 
-+ http://GGRNA.dbcls.jp/test/  
+検索キーワードとして、遺伝子名やアクセッション番号など各種のIDをはじめ、  
+遺伝子の機能やタンパク質のドメイン名、さらには、塩基配列やアミノ酸配列など、  
+あらゆる語句を単一の検索窓に入力するだけでRefSeqに登録された転写産物を  
+すばやく探し出すことができます。
+
++ 統合遺伝子検索GGRNA (http://GGRNA.dbcls.jp/)  
   本レポジトリにあるCGIが実際に稼働しています。
 
 なお、本レポジトリはGGRNAのウェブインターフェース部分です。  
-ユーザからのリクエストを受け付け、検索を実行するサーチャにクエリを  
-発行し、得られたデータを処理してユーザに検索結果を返します。
+ユーザからのリクエストを受け付け、検索を実行するサーチャにクエリを発行し、  
+得られたデータを処理してユーザに検索結果を返します。  
+
+サーチャはプリファードインフラストラクチャー
+([PFI](http://preferred.jp/)) のSedueを使用しています。  
+Sedueは、接尾辞配列のインデックスをSSDに保持することによって、塩基配列や  
+アミノ酸配列を含む検索語を、見落としなく、きわめて高速に検索します。
 
 
 サンプル画像
 -----
 
-+ http://GGRNA.dbcls.jp/test/hs/RNase+%22PAZ+domain%22  
-  "RNase" および "PAZ domain" をともに含むヒト遺伝子を検索
-
 ![スクリーンショット]
-(http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/02/GGGenome_screen.png
-"GGRNA《ゲゲゲノム》スクリーンショットHTML")
-
-+ http://GGRNA.dbcls.jp/test/hs/RNase+%22PAZ+domain%22.json  
-  上記の結果をJSONで取得
-
-![スクリーンショット]
-(http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/02/GGGenome_json.png
-"GGRNA《ゲゲゲノム》スクリーンショットJSON")
+(http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/07/GGRNA.v2.jpg
+"GGRNAスクリーンショット")
 
 
-検索結果へのリンク (REST API仕様)
-------
+文献
+--------
 
-下記のように検索クエリとURIとが対応しています。
++ GGRNAの[ヘルプページ](http://GGRNA.dbcls.jp/help.html)
 
-**URI:** http://GGGenome.dbcls.jp/db/k/sequence[.format][.download]
-http://GGRNA.dbcls.jp/test/DIV/SPE/QUERY[.FORMAT][.download]
++ 内藤雄樹・坊農秀雅 (2012)  
+[統合遺伝子検索GGRNA：遺伝子をGoogleのように検索できるウェブサーバ.]
+(http://first.lifesciencedb.jp/from_dbcls/e0001)  
+ライフサイエンス 新着論文レビュー (DBCLSからの成果発信). [ [PDF] ]
+(http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2012/06/GGRNAreviewJ1.pdf)
 
-+ *DIV* : DDBJにおける分類 (Division)  
-  詳しくは http://www.ddbj.nig.ac.jp/sub/locus-j.html#division を参照
-  + 由来生物種に基づく分類
-    HUM PRI ROD MAM VRT INV PLN BCT VRL PHG
-  + 生物種に基づかない分類
-    PAT ENV SYN EST TSA GSS HTC HTG STS UNA CON
-  + REFSEQ - RefSeq中の配列 
-  + ALL    - 上記のすべて (省略時のデフォルト)
-+ *SPE* : 生物種  
-
-
-
-  省略時のデフォルト: 0
-+ *QUERY* : 塩基配列 (省略不可)
-+ *format* : 検索結果のフォーマット  
-  'html' - HTML (省略時のデフォルト)  
-  'txt' - タブ区切りテキスト  
-  'json' - JSON
-+ *download* : 検索結果をファイルとしてダウンロード (txt, jsonのみ)
-
-**例1:** http://GGGenome.dbcls.jp/ce10/1/GCAAGAAGAGATTGC
-
-+ 線虫ゲノム ce10 に対して
-+ 1 ミスマッチ/ギャップまで許容して
-+ GCAAGAAGAGATTGC を検索し
-+ html (省略時のデフォルト) で結果を返す
-
-**例2:** http://GGGenome.dbcls.jp/refseq/GCAAGAAGAGATTGC.txt
-
-+ RefSeq complete RNA (refseq) に対して
-+ ミスマッチ/ギャップを許容せず (省略時のデフォルト)
-+ GCAAGAAGAGATTGC を検索し
-+ タブ区切りテキスト (txt) で結果を返す
-
-
-サーチャ
------
-
-検索クエリの実行はサーチャで行なっています。サーチャでは、接尾辞配列  
-によるインデックスをSSDに保持することによって  
-見落としなく、きわめて高速に実行します。  
-サーチャプログラムはプリファードインフラストラクチャー
-([PFI](http://preferred.jp/)) が開発しており、  
-[@meso_cacase](http://twitter.com/meso_cacase)
-が評価およびデバッグに協力しています。
++ Yuki Naito & Hidemasa Bono (2012)  
+[GGRNA: an ultrafast, transcript-oriented search engine 
+for genes and transcripts.]
+(http://nar.oxfordjournals.org/content/40/W1/W592.full)  
+*Nucleic Acids Res.* **40**, W592-W596.
 
 
 関連プロジェクト
 --------
 
-+ 統合遺伝子検索GGRNA (http://GGRNA.dbcls.jp/)  
-  遺伝子をGoogleのように検索できるウェブサーバ
-  → [紹介記事](http://first.lifesciencedb.jp/from_dbcls/e0001)
++ 高速塩基配列検索GGGenome (http://GGGenome.dbcls.jp/)
+
+
+更新履歴
+--------
+
+### 2013年7月8日 ###
+
++ GGRNA.v2をリリース。
+
+従来のGGRNAは、インメモリの圧縮接尾辞配列インデックスを利用していたため、  
+メモリ容量の制約から13種類のモデル生物に限ってサービスを提供してきた。  
+また、ヒット件数が極端に多い場合は圧縮接尾辞配列の解凍に時間がかかるという  
+課題があった。そこで、サーチャを最新版のSedueに置き換えて、非圧縮の  
+接尾辞配列インデックスをSSDに載せる方針 (SSD方式) に変更した。
 
 
 ライセンス
 --------
 
 Copyright &copy; 2012-2013 Yuki Naito
- ([@meso_cacase](http://twitter.com/meso_cacase))  
-This software is distributed under [modified BSD license]
- (http://www.opensource.org/licenses/bsd-license.php).
+ ([@meso_cacase](http://twitter.com/meso_cacase))
