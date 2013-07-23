@@ -82,4 +82,6 @@ for genes and transcripts.]
 --------
 
 Copyright &copy; 2012-2013 Yuki Naito
- ([@meso_cacase](http://twitter.com/meso_cacase))
+ ([@meso_cacase](http://twitter.com/meso_cacase))  
+This software is distributed under [modified BSD license]
+ (http://www.opensource.org/licenses/bsd-license.php).
