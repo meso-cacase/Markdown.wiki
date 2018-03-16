@@ -1,18 +1,18 @@
 difff《ﾃﾞｭﾌﾌ》
 ======================
 
-Webベースのテキスト比較ツールです。2つのテキストの差分をハイライト表示します。
+Webベースのテキスト比較ツールです。2つのテキストの差分をハイライト表示します。  
+difff《ﾃﾞｭﾌﾌ》稼働中： https://difff.jp/
 
-+ http://altair.dbcls.jp/difff/  
-  テキスト比較ツール difff《ﾃﾞｭﾌﾌ》  
-  本レポジトリにあるCGIが実際に稼働しています。
+**difff** is a simple, web-based online tool for comparing two text files.
+Freely available to all users.  
+English version of difff: https://difff.jp/en/
 
-+ http://gigazine.net/news/20120416-difff/  
-  GIGAZINEで difff《ﾃﾞｭﾌﾌ》が紹介されました：  
-  “名前はちょっとネタっぽいですが、実用性は高く、日本語のテキストでもOK”
+![スクリーンショット](http://data.dbcls.jp/~meso/img/difff6.png
+"difff《ﾃﾞｭﾌﾌ》スクリーンショット")
 
-著者が管理している
-[difff《ﾃﾞｭﾌﾌ》のウェブサイト](http://altair.dbcls.jp/difff/)
+作者が管理している
+[difff《ﾃﾞｭﾌﾌ》のウェブサイト](https://difff.jp/)
 はどなたでも無償で利用でき、入力テキストも一切サーバに残りませんが、
 部外秘の文書をどうしても社内のサーバで ﾃﾞｭﾌﾌ したいというような要望が
 多かったため、ソースを公開することにしました。どうぞご利用ください。
@@ -22,14 +22,6 @@ diffコマンドは2つのファイルの差分を行単位で検出するプロ
 しかし、比較する文書をいったんファイルに書き出すのは秘匿性の点から
 好ましくないので、difff《ﾃﾞｭﾌﾌ》ではファイルを書き出すのではなく
 FIFO（名前付きパイプ）を作成してdiffコマンドに文書を渡しています。
-
-
-サンプル画像
------
-
-![スクリーンショット]
-(http://g86.dbcls.jp/~meso/meme/wp-content/uploads/2013/03/difff6.png
-"difff《ﾃﾞｭﾌﾌ》スクリーンショット")
 
 
 動作環境
@@ -59,7 +51,7 @@ difff《ﾃﾞｭﾌﾌ》は単一のCGIスクリプト（difff.pl）です。
 
 ```perl
 # 保存したHTMLファイルから作業を再開できるよう、FORMの送り先に完全URLを指定
-my $url = 'http://altair.dbcls.jp/difff/' ;
+my $url = 'https://difff.jp/' ;
 # 保存したHTMLファイルから作業を再開できなくてもよい場合は相対パスを指定
 # my $url = './' ;
 ```
@@ -70,7 +62,7 @@ FORMタグの `action=` にこの値が入り、保存したHTMLファイルか�
 
 ```perl
 # 保存したHTMLファイルから作業を再開できるよう、FORMの送り先に完全URLを指定
-# my $url = 'http://altair.dbcls.jp/difff/' ;
+# my $url = 'https://difff.jp/' ;
 # 保存したHTMLファイルから作業を再開できなくてもよい場合は相対パスを指定
 my $url = './' ;
 ```
@@ -104,9 +96,23 @@ my $fifodir = '/tmp' ;           # FIFOを作成するディレクトリを指�
 
 エラーが出る場合は、エラーメッセージを参照し対処してください。
 
+また difff《ﾃﾞｭﾌﾌ》は比較の結果をサーバに保存し、公開用のURLを発行
+することができます。結果の保存場所である data/ ディレクトリには、
+apacheから読み書き・実行できる権限を与えてください。なお、公開版の
+https://difff.jp/ では、保存期間を過ぎると結果が削除されます。
+（結果を公開する機能が必要ない場合は6.0を利用してください）
+
 
 更新履歴
 --------
+
+### 2017年8月7日 ###
+
++ HTTPSによる暗号化通信に対応。
+
+### 2015年6月17日 ###
+
++ ﾃﾞｭﾌﾌの結果を公開する機能を追加。
 
 ### 2013年3月21日 ###
 
@@ -132,10 +138,10 @@ my $fifodir = '/tmp' ;           # FIFOを作成するディレクトリを指�
 + difff《ﾃﾞｭﾌﾌ》ver.5のソースをGitHubで公開。
 
 
-ライセンス
+License
 --------
 
-Copyright &copy; 2004-2013 Yuki Naito
+Copyright &copy; 2004-2018 Yuki Naito
  ([@meso_cacase](http://twitter.com/meso_cacase))  
-This software is distributed under [modified BSD license]
- (http://www.opensource.org/licenses/bsd-license.php).
+This software is distributed under
+[modified BSD license](http://www.opensource.org/licenses/bsd-license.php).
