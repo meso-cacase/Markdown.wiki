@@ -1,4 +1,4 @@
-AJACS越後 塩基配列解析のためのデータベース・ウェブツールとCRISPRガイドRNA設計
+AJACS越後：塩基配列解析のためのデータベース・ウェブツールとCRISPRガイドRNA設計
 ---------------
 
 ライフサイエンス統合データベースセンター（DBCLS）  
@@ -10,12 +10,12 @@ AJACS越後 塩基配列解析のためのデータベース・ウェブツー�
 
 講習で紹介するデータベースやウェブツールへのリンクです。
 
-#### NCBI Entrez ####
+#### NCBI ####
 
 ![スクリーンショット](http://data.dbcls.jp/~meso/img/ncbi_600.png
 "スクリーンショット")
 
-  - NCBI Entrez - http://www.ncbi.nlm.nih.gov/
+  - NCBI - http://www.ncbi.nlm.nih.gov/
 
 #### NCBI BLAST ####
 
@@ -30,6 +30,7 @@ AJACS越後 塩基配列解析のためのデータベース・ウェブツー�
 "スクリーンショット")
 
   - UCSC BLAT - https://genome.ucsc.edu/cgi-bin/hgBlat
+  - 配列を探してみよう - tgaatgaagacgatcgactcaaattcacagctccacaggatggaattcttcttaacaaagctcgacaattcgga （線虫）
   - 統合TVによる解説動画
     - [高速アラインメントツールBLATをプライマー設計支援ツールとして使い倒す2009](http://togotv.dbcls.jp/ja/20090619.html)
 
@@ -68,8 +69,11 @@ AJACS越後 塩基配列解析のためのデータベース・ウェブツー�
 
 #### 高速配列検索GGGenome ####
 
-![スクリーンショット](http://data.dbcls.jp/~meso/img/GGGenome_screen.png
+![スクリーンショット](http://data.dbcls.jp/~meso/img/GGGenome_screen2.png
 "スクリーンショット")
+
+
+
 
   - 高速配列検索GGGenome – http://GGGenome.dbcls.jp/
   - 統合TVによる解説動画
@@ -102,14 +106,14 @@ AJACS越後 塩基配列解析のためのデータベース・ウェブツー�
   - 統合TVによる解説動画
     - [CRISPRdirectを使ってCRISPR/Cas法のガイドRNA配列を設計する](http://togotv.dbcls.jp/ja/20140412.html)
 
-#### 各生物種のゲノム ####
+#### 参考：各生物種のゲノム ####
 
   - NCBI Genome - https://www.ncbi.nlm.nih.gov/genome/browse/
   - Ensembl Genomes - http://ensemblgenomes.org/
     - 昆虫はEnsembl Metazoa - http://metazoa.ensembl.org/
     - 植物はEnsembl Plants - http://plants.ensembl.org/
 
-#### 研究に役立つウェブツール ####
+#### おまけ：研究に役立つウェブツール ####
 
   - テキスト比較ツール difff《ﾃﾞｭﾌﾌ》(http://difff.jp/)
   - 統合TVによる解説動画
