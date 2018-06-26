@@ -3,7 +3,7 @@ AJACS越後：塩基配列解析のためのデータベース・ウェブツー
 
 ライフサイエンス統合データベースセンター（DBCLS）  
 内藤 雄樹（[自己紹介](http://researchmap.jp/meso_cacase/)）  
-2018年6月26日 統合データベース講習会 AJACS越後  
+2018年6月27日 統合データベース講習会 AJACS越後  
 新潟大学理学部マルチメディア教室
 
   - [スライドPDF](AJACS69_04_naito.pdf)
@@ -87,16 +87,6 @@ AJACS越後：塩基配列解析のためのデータベース・ウェブツー
     2. 「add custom tracks」ボタン
     3. 「http://GGGenome.dbcls.jp/hg19/(検索したい配列).bed」と入力
 
-#### siRNA設計ウェブサーバsiDirect ####
-
-![スクリーンショット](http://data.dbcls.jp/~meso/img/siDirect_top.jpg
-"スクリーンショット")
-
-  - siDirect - http://siDirect2.RNAi.jp/
-  - 統合TVによる解説動画
-    - [siDirectでsiRNAを設計する2011](http://togotv.dbcls.jp/ja/20110606.html)
-    - [siDirectのオプションを使いこなす & shRNAを設計する](http://togotv.dbcls.jp/ja/20110712.html)
-
 #### CRISPR設計ウェブサーバCRISPRdirect ####
 
 ![スクリーンショット](http://data.dbcls.jp/~meso/img/CRISPRscreen.png
@@ -114,6 +104,14 @@ AJACS越後：塩基配列解析のためのデータベース・ウェブツー
     - 植物はEnsembl Plants - http://plants.ensembl.org/
 
 #### おまけ：研究に役立つウェブツール ####
+
+  - siRNA設計ツールsiDirect - http://siDirect2.RNAi.jp/
+  - 統合TVによる解説動画
+    - [siDirectでsiRNAを設計する2011](http://togotv.dbcls.jp/ja/20110606.html)
+    - [siDirectのオプションを使いこなす & shRNAを設計する](http://togotv.dbcls.jp/ja/20110712.html)
+
+![スクリーンショット](http://data.dbcls.jp/~meso/img/siDirect_top.jpg
+"スクリーンショット")
 
   - テキスト比較ツール difff《ﾃﾞｭﾌﾌ》(http://difff.jp/)
   - 統合TVによる解説動画
